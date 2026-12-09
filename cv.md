@@ -58,4 +58,4 @@ Based in Budapest, Hungary / 現居匈牙利布達佩斯
 ### Contact
 
   * **Email:** ann810613@hotmail.com
-  * **Phone:** +36 30 123 4567
+  * **WhatsApp:** button only (number not shown)

@@ -42,7 +42,15 @@ window.CV_CONFIG = { region: 'hungary' };   // or 'taiwan'
 
 The `EN | 中文` button at the top switches the language, and the browser remembers the choice.
 A link can force a language with `?lang=en` or `?lang=zh`, for example `hungary.html?lang=zh`.
-The Hungarian phone number is in `hungary.html`, on the WhatsApp button in the contact section (the `wa.me` link, digits only, and the visible number).
+Ann's WhatsApp number is not shown on the page and is not written in plain text in the source. The three WhatsApp buttons in `hungary.html` (header, closing section, floating mobile button) get their link from a script at the end of the page, which decodes `WHATSAPP_CODE` (the number in Base64). To change the number:
+
+```bash
+printf '<country code + number, digits only>' | base64   # e.g. printf '36301234567' | base64
+```
+
+and paste the result into `WHATSAPP_CODE`. This keeps the number away from bots that collect phone numbers; anyone who opens the chat still sees it.
+
+Link previews (WhatsApp, Instagram…) use `images/og-card.jpg`; the tab icon is `images/favicon.svg`.
 
 ## QR code (print / PDF only)
 

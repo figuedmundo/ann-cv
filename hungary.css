@@ -10,13 +10,19 @@ html[data-lang="zh"] body {
   font-family: var(--font-body), 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
 }
 
-/* Language toggle */
+/* Brighter muted text: small labels were 2.7:1 contrast, now ~4.6:1 */
+:root {
+  --text-muted: #7d7d7d;
+}
+
+/* ---------- Language switch (segmented) ---------- */
 .lang-toggle {
   display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 0.25rem;
-  margin: -2rem 0 2rem;
+  width: fit-content;
+  margin: -2rem 0 2rem auto;
+  padding: 3px;
+  border: 1px solid var(--line-color);
+  border-radius: 100px;
   font-family: var(--font-display);
   font-size: 0.85rem;
 }
@@ -24,34 +30,32 @@ html[data-lang="zh"] body {
 .lang-option {
   font: inherit;
   letter-spacing: 0.1em;
+  min-width: 3.25rem;
+  min-height: 2.25rem;
+  padding: 0 1rem;
   color: var(--text-secondary);
   background: none;
-  border: 1px solid var(--line-color);
+  border: none;
   border-radius: 100px;
-  padding: 0.3rem 0.9rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease;
 }
 
-.lang-option:hover,
-.lang-option:focus-visible {
+.lang-option:hover {
   color: var(--accent-gold);
-  border-color: var(--accent-gold);
-  outline: none;
+}
+
+.lang-option:focus-visible {
+  outline: 1px solid var(--accent-gold);
+  outline-offset: 2px;
 }
 
 .lang-option[aria-pressed="true"] {
-  color: var(--accent-gold);
-  border-color: var(--accent-gold);
-  background: rgba(194, 167, 98, 0.08);
+  color: var(--bg-color);
+  background: var(--accent-gold);
 }
 
-.lang-divider {
-  color: var(--text-muted);
-  padding: 0 0.15rem;
-}
-
-/* Location line under the subtitle */
+/* ---------- Hero ---------- */
 .cv-location {
   font-family: var(--font-display);
   font-size: 0.8rem;
@@ -61,22 +65,11 @@ html[data-lang="zh"] body {
   margin: -1rem 0 1.5rem;
 }
 
-/* WhatsApp button in the contact line */
 #contact-section {
   flex-wrap: wrap;
 }
 
-@media screen and (max-width: 1023px) {
-  #contact-section {
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  #contact-section .contact-separator {
-    display: none;
-  }
-}
-
+/* ---------- WhatsApp buttons ---------- */
 .whatsapp-btn {
   display: inline-flex;
   align-items: center;
@@ -97,13 +90,21 @@ html[data-lang="zh"] body {
   outline: none;
 }
 
-.whatsapp-label {
-  font-weight: 500;
+.whatsapp-btn--solid {
+  padding: 0.7rem 1.5rem;
+  font-family: var(--font-display);
+  color: var(--bg-color);
+  background: var(--accent-gold);
 }
 
-.whatsapp-number {
-  padding-left: 0.5rem;
-  border-left: 1px solid currentColor;
+.whatsapp-btn--solid:hover,
+.whatsapp-btn--solid:focus-visible {
+  color: var(--accent-gold);
+  background: transparent;
+}
+
+.whatsapp-label {
+  font-weight: 500;
 }
 
 .whatsapp-icon {
@@ -112,7 +113,18 @@ html[data-lang="zh"] body {
   flex-shrink: 0;
 }
 
-/* "What you'll learn" list */
+/* ---------- Training programs ---------- */
+.editorial-row .row-meta {
+  align-self: start;
+  align-items: flex-start;
+  padding-top: 0.3rem;
+}
+
+.editorial-row .row-meta::before {
+  flex-shrink: 0;
+  margin-top: 0.75em;
+}
+
 .learn-list {
   list-style: none;
   display: flex;
@@ -136,20 +148,194 @@ html[data-lang="zh"] body {
   background-color: var(--accent-gold);
 }
 
-@media (min-width: 1024px) {
-  .lang-toggle {
-    margin: -5rem 0 3rem;
+/* ---------- Closing call to action ---------- */
+.cta-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 4rem;
+  border-top: 1px solid var(--line-color);
+  text-align: center;
+}
+
+.cta-title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+.cta-text {
+  color: var(--text-secondary);
+  max-width: 28rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- Floating WhatsApp button (phones / tablets) ---------- */
+.whatsapp-float {
+  position: fixed;
+  right: 1.25rem;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  color: var(--bg-color);
+  background: var(--accent-gold);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(1rem);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.whatsapp-float .whatsapp-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.whatsapp-float.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* ---------- Screen-only layout ---------- */
+@media screen {
+  .cert-item {
+    grid-template-columns: 28px 8.5rem 1fr;
   }
 }
 
-/* QR code: only in print/PDF */
+@media screen and (max-width: 1023px) {
+  #cv-root {
+    padding: 2.5rem 1.25rem 6rem;
+  }
+
+  .lang-toggle {
+    margin: -1rem 0 1.5rem auto;
+  }
+
+  .cv-hero {
+    gap: 1.75rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  #contact-section {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  #contact-section .contact-separator {
+    display: none;
+  }
+
+  .cv-body-layout {
+    gap: 0;
+  }
+
+  .editorial-section {
+    margin-bottom: 3rem;
+  }
+
+  .section-title {
+    margin-bottom: 2rem;
+  }
+
+  .editorial-row {
+    padding-bottom: 2rem;
+  }
+
+  .minimal-certs {
+    gap: 1.25rem;
+  }
+
+  .cert-item {
+    padding-bottom: 1.25rem;
+  }
+
+  .cta-section {
+    padding-top: 3rem;
+  }
+
+  .whatsapp-float {
+    display: flex;
+  }
+}
+
+@media screen and (max-width: 599px) {
+  .section-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lang-toggle {
+    margin: -5rem 0 3rem auto;
+  }
+
+  .cta-section {
+    margin-top: 1rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cv-photo-decor {
+    animation: none;
+  }
+
+  .fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- QR code: only in print/PDF ---------- */
 .print-qr {
   display: none;
 }
 
+/* ---------- Print ---------- */
 @media print {
-  .lang-toggle {
+  :root {
+    --text-muted: #555555;
+  }
+
+  .lang-toggle,
+  .cta-section,
+  .whatsapp-float {
     display: none !important;
+  }
+
+  .editorial-row .row-meta {
+    padding-top: 0.8mm;
+  }
+
+  /* Keep "Training Programs · What you'll learn" on one line so the PDF stays one page */
+  .section-title {
+    letter-spacing: 0.06em;
+  }
+
+  .section-title > span {
+    white-space: nowrap;
+  }
+
+  .title-en {
+    letter-spacing: 0.08em;
   }
 
   .print-qr {
