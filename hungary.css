@@ -1,0 +1,116 @@
+/* Hungary CV additions — loaded after styles.css */
+
+/* Show only the selected language */
+html[data-lang="en"] [data-lang="zh"],
+html[data-lang="zh"] [data-lang="en"] {
+  display: none !important;
+}
+
+html[data-lang="zh"] body {
+  font-family: var(--font-body), 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+}
+
+/* Language toggle */
+.lang-toggle {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.25rem;
+  margin: -2rem 0 2rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+}
+
+.lang-option {
+  font: inherit;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  background: none;
+  border: 1px solid var(--line-color);
+  border-radius: 100px;
+  padding: 0.3rem 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lang-option:hover,
+.lang-option:focus-visible {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  outline: none;
+}
+
+.lang-option[aria-pressed="true"] {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  background: rgba(194, 167, 98, 0.08);
+}
+
+.lang-divider {
+  color: var(--text-muted);
+  padding: 0 0.15rem;
+}
+
+/* Location line under the subtitle */
+.cv-location {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent-gold);
+  margin: -1rem 0 1.5rem;
+}
+
+/* "What you'll learn" list */
+.learn-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  line-height: 1.6;
+}
+
+.learn-list li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.learn-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 8px;
+  height: 1px;
+  background-color: var(--accent-gold);
+}
+
+@media (min-width: 1024px) {
+  .lang-toggle {
+    margin: -5rem 0 3rem;
+  }
+}
+
+@media print {
+  .lang-toggle {
+    display: none !important;
+  }
+
+  .cv-location {
+    font-size: 8pt;
+    margin: -2mm 0 3mm;
+  }
+
+  .learn-list {
+    gap: 1mm;
+    line-height: 1.45;
+  }
+
+  .learn-list li {
+    padding-left: 3.5mm;
+  }
+
+  .learn-list li::before {
+    width: 2mm;
+  }
+}

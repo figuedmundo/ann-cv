@@ -1,24 +1,32 @@
+import argparse
 import os
 import sys
+from pathlib import Path
+
 from playwright.sync_api import sync_playwright
 
 
-def generate_pdf(input_path, output_path):
+def generate_pdf(input_path, output_path, lang=None):
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page()
 
-        # Convert file path to file:// URL
-        file_url = f"file://{os.path.abspath(input_path)}"
+        # Convert file path to file:// URL (optionally with ?lang=)
+        file_url = Path(input_path).resolve().as_uri()
+        if lang:
+            file_url += f"?lang={lang}"
         print(f"Opening: {file_url}")
 
         page.goto(file_url)
 
+        # index.html redirects to the CV selected in config.js
+        if Path(input_path).name == "index.html":
+            page.wait_for_url(lambda url: not url.split("?")[0].endswith("/index.html"))
+
         # Wait for fonts and content
         page.wait_for_load_state("networkidle")
+        print(f"Rendering: {page.url}")
 
-        # A4 measurements in CSS pixels (approx 96 DPI)
-        # However, page.pdf uses strict dimensions.
         print("Generating PDF...")
         page.pdf(
             path=output_path,
@@ -33,21 +41,27 @@ def generate_pdf(input_path, output_path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python export_cv.py <input_html> [output_pdf]")
-        input_file = "index.html"
-        output_file = "CV.pdf"
-    else:
-        input_file = sys.argv[1]
-        if len(sys.argv) >= 3:
-            output_file = (
-                sys.argv[2] if sys.argv[2].endswith(".pdf") else sys.argv[2] + ".pdf"
-            )
-        else:
-            output_file = "CV.pdf"
+    parser = argparse.ArgumentParser(description="Export the CV HTML to an A4 PDF.")
+    parser.add_argument(
+        "input_html",
+        nargs="?",
+        default="index.html",
+        help="HTML file (default: index.html, which opens the CV chosen in config.js)",
+    )
+    parser.add_argument(
+        "output_pdf", nargs="?", default="CV.pdf", help="Output PDF (default: CV.pdf)"
+    )
+    parser.add_argument(
+        "--lang", choices=["en", "zh"], help="Language for the Hungary CV (en or zh)"
+    )
+    args = parser.parse_args()
 
-    if not os.path.exists(input_file):
-        print(f"Error: File {input_file} not found.")
+    output_file = (
+        args.output_pdf if args.output_pdf.endswith(".pdf") else args.output_pdf + ".pdf"
+    )
+
+    if not os.path.exists(args.input_html):
+        print(f"Error: File {args.input_html} not found.")
         sys.exit(1)
 
-    generate_pdf(input_file, output_file)
+    generate_pdf(args.input_html, output_file, args.lang)
