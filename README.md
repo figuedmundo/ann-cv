@@ -42,7 +42,18 @@ window.CV_CONFIG = { region: 'hungary' };   // or 'taiwan'
 
 The `EN | 中文` button at the top switches the language, and the browser remembers the choice.
 A link can force a language with `?lang=en` or `?lang=zh`, for example `hungary.html?lang=zh`.
-The Hungarian phone number is in `hungary.html`, in the contact section (the `tel:` link and the visible text).
+The Hungarian phone number is in `hungary.html`, on the WhatsApp button in the contact section (the `wa.me` link, digits only, and the visible number).
+
+## QR code (print / PDF only)
+
+The Hungary PDF has a QR code under Certifications that links to the online CV in the same language:
+`images/qr-en.svg` → `https://ann-cv.vercel.app/hungary.html?lang=en`, `images/qr-zh.svg` → `…?lang=zh`.
+It is hidden on screen. If the site address changes, regenerate both files (needs `pip install segno`):
+
+```bash
+python3 -c "import segno
+for l in ('en','zh'): segno.make(f'https://ann-cv.vercel.app/hungary.html?lang={l}', error='m').save(f'images/qr-{l}.svg', scale=4, border=0, dark='#111111', light=None, xmldecl=False)"
+```
 
 ## Usage
 
